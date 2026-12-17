@@ -128,7 +128,11 @@ public partial class Home : IDisposable
         }
 
         // Try to read as stream
+        // GetData is obsolete since .NET 10, but it still returns the OLE stream as-is; TryGetData<T> is meant for typed
+        // (serialized) data and is untested with "FileContents" (e.g. files copied over RDP).
+#pragma warning disable WFDEV005
         var data = Clipboard.GetData("FileContents");
+#pragma warning restore WFDEV005
         if (data is Stream dataStream)
         {
             _logFile = null;
